@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
@@ -13,12 +14,13 @@ import java.util.UUID;
 @Table(name = "users")
 @Getter
 @Setter
-@EqualsAndHashCode
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class User {
 
     @Id
     @GeneratedValue
     @org.hibernate.annotations.UuidGenerator
+    @EqualsAndHashCode.Include
     private UUID id;
 
     @Column(nullable = false, unique = true, length = 50)
@@ -30,6 +32,9 @@ public class User {
     @Column(nullable = false)
     private String password;
 
+    @Column(name = "is_active")
+    private Boolean isActive = Boolean.TRUE;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
@@ -37,7 +42,10 @@ public class User {
     private LocalDateTime updatedAt;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<UserRole> userRoles;
+    private List<UserRole> userRoles;
+
+    @OneToMany(mappedBy = "user")
+    private Set<RefreshToken> refreshTokens;
 
 
     @PrePersist
@@ -50,6 +58,5 @@ public class User {
         this.updatedAt = LocalDateTime.now();
     }
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<RefreshToken> refreshTokens;
+
 }

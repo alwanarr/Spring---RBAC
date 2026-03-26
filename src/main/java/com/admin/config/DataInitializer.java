@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Set;
 
 @Component
@@ -25,17 +26,19 @@ public class DataInitializer {
     @PostConstruct
     @Transactional
     public void init() {
+
+        System.out.println("user  : " + userRepository.count());
         if (userRepository.count() > 0) {
             return;
         }
 
         //ROLE
         Role adminRole = new Role();
-        adminRole.setName("ROLE_ADMIN");
+        adminRole.setName("ADMIN");
         adminRole.setDescription("Administrator");
 
         Role userRole = new Role();
-        userRole.setName("ROLE_USER");
+        userRole.setName("USER");
         userRole.setDescription("Standard User");
 
         roleRepository.saveAll(Set.of(adminRole, userRole));
@@ -44,14 +47,17 @@ public class DataInitializer {
         User admin = new User();
         admin.setUsername("admin");
         admin.setEmail("admin@gmail.com");
+        admin.setIsActive(true);
         admin.setPassword(passwordEncoder.encode("admin123"));
 
         User user = new User();
         user.setUsername("user");
         user.setEmail("user@gmail.com");
+        user.setIsActive(true);
         user.setPassword(passwordEncoder.encode("user123"));
 
-        userRepository.saveAll(Set.of(admin, user));
+
+        userRepository.saveAll(List.of(admin, user));
 
         //User Role
         UserRole ur1 = new UserRole();

@@ -11,10 +11,11 @@ import java.time.LocalDateTime;
 @Table(name = "user_roles")
 @Getter
 @Setter
-@EqualsAndHashCode
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class UserRole {
 
     @EmbeddedId
+    @EqualsAndHashCode.Include
     private UserRoleId id;
 
 

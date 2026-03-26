@@ -11,7 +11,7 @@ import java.util.UUID;
 @Embeddable
 @Getter
 @Setter
-@EqualsAndHashCode
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class RoleMenuId implements Serializable {
 
     private UUID roleId;
