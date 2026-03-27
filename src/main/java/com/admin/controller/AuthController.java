@@ -3,10 +3,14 @@ package com.admin.controller;
 import com.admin.dto.AuthRequest;
 import com.admin.dto.AuthResponse;
 import com.admin.dto.CustomUserDetails;
+import com.admin.entity.Menu;
 import com.admin.entity.RefreshToken;
 import com.admin.entity.User;
+import com.admin.repository.ListMenu;
 import com.admin.service.JwtService;
+import com.admin.service.MenuService;
 import com.admin.service.RefreshTokenService;
+import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -15,20 +19,24 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
+@AllArgsConstructor
 public class AuthController {
 
-    @Autowired
-    private AuthenticationManager authenticationManager;
 
-    @Autowired
-    private JwtService jwtService;
+    private final AuthenticationManager authenticationManager;
 
-    @Autowired
-    private RefreshTokenService refreshTokenService;
+
+    private final JwtService jwtService;
+
+
+    private final RefreshTokenService refreshTokenService;
+
+    private final MenuService menuService;
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody AuthRequest request) {
@@ -44,8 +52,9 @@ public class AuthController {
         CustomUserDetails user = (CustomUserDetails) userDetails;
         String token = jwtService.generateToken(userDetails);
         RefreshToken refreshToken = refreshTokenService.createRefreshToken(user.getUser().getEmail());
+        List<ListMenu> allMenuNames = menuService.getAllMenuNames(((CustomUserDetails) userDetails).getUser().getId());
 
-        return ResponseEntity.ok(new AuthResponse(token, refreshToken.getToken()));
+        return ResponseEntity.ok(new AuthResponse(token, refreshToken.getToken(), allMenuNames));
     }
 
     @PostMapping("/refresh")
