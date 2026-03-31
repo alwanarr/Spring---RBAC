@@ -13,12 +13,13 @@ import java.util.UUID;
 @Table(name = "menus")
 @Getter
 @Setter
-@EqualsAndHashCode
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 public class Menu {
 
     @Id
     @GeneratedValue
     @org.hibernate.annotations.UuidGenerator
+    @EqualsAndHashCode.Include
     private UUID id;
 
     @Column(nullable = false, length = 100)

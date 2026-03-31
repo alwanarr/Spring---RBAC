@@ -22,4 +22,15 @@ public class RoleMenu {
     @MapsId("menuId")
     @JoinColumn(name = "menu_id")
     private Menu menu;
+
+    public RoleMenu() {
+    }
+
+    public RoleMenu(Role role, Menu menu) {
+        this.role = role;
+        this.menu = menu;
+        this.id = new RoleMenuId(role.getId(), menu.getId());
+    }
+
+
 }

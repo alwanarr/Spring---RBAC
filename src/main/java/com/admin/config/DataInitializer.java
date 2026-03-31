@@ -89,7 +89,7 @@ public class DataInitializer {
         userManagement.setName("User Management");
         userManagement.setParent(settings);
 
-        menuRepository.saveAll(Set.of(dashboard, settings, userManagement));
+        menuRepository.saveAll(List.of(dashboard, settings, userManagement));
 
         // ======================
         // ROLE MENU
